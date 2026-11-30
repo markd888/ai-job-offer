@@ -18,7 +18,7 @@ const CHANNEL_LABEL: Record<string, string> = {
   unknown: "Not recorded",
 };
 
-export function MiniFunnel({ companies, byChannel }: Props) {
+export function MiniFunnel({ companies }: Props) {
   const steps = useMemo(() => computeFunnel(companies), [companies]);
   const top = steps[0]?.count || 1;
 
@@ -40,7 +40,6 @@ export function MiniFunnel({ companies, byChannel }: Props) {
           </Fragment>
         ))}
       </dl>
-      {byChannel && <ChannelTable data={byChannel} />}
     </section>
   );
 }
@@ -48,7 +47,8 @@ export function MiniFunnel({ companies, byChannel }: Props) {
 /** Channel × stage, from /sent's `channel`. Rates are hidden under min_sample
  * applications — a 1-of-1 offer rate says nothing. Shown once at least one
  * application has a channel recorded. */
-function ChannelTable({ data }: { data: FunnelByChannel }) {
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export function ChannelTable({ data }: { data: FunnelByChannel }) {
   if (!data.rows.some((r) => r.channel !== "unknown")) return null;
   const cell = (n: number, rate: number | null) => (
     <td className="jst-num">

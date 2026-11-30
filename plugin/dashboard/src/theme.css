@@ -221,6 +221,14 @@ body {
   gap: var(--jst-gap);
 }
 .jst-area-active { grid-area: active; min-width: 0; }
+/* No active interviews: drop the empty row so Today's focus lines up with the rail. */
+.jst-grid:has(.jst-area-active:empty) {
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "focus rail"
+    "pipeline rail";
+}
+.jst-area-active:empty { display: none; }
 .jst-area-focus { grid-area: focus; min-width: 0; }
 .jst-area-rail { grid-area: rail; min-width: 0; }
 /* Line the rail up with the interview cards, not their heading. With no
@@ -242,6 +250,13 @@ body {
     grid-template-rows: none;
     grid-template-areas:
       "active"
+      "focus"
+      "rail"
+      "pipeline";
+  }
+  .jst-grid:has(.jst-area-active:empty) {
+    grid-template-rows: none;
+    grid-template-areas:
       "focus"
       "rail"
       "pipeline";
